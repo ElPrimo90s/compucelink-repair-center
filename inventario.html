@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compucelink Repair Center - Inventario</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- --- BARRA LATERAL (SIDEBAR) --- -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="14" x="2" y="3" rx="2"/>
+                        <line x1="8" x2="16" y1="21" y2="21"/>
+                        <line x1="12" x2="12" y1="17" y2="21"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Compucelink</span>
+                    <span class="brand-sub">REPAIR CENTER</span>
+                </div>
+            </div>
+
+            <!-- Menú de Navegación -->
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v14M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+                    Cola de Tickets
+                </a>
+                <a href="inventario.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    Inventario
+                </a>
+            </nav>
+
+            <!-- Perfil del usuario -->
+            <div class="user-card">
+                <div class="user-info-wrapper">
+                    <div class="user-avatar">US</div>
+                    <div class="user-details">
+                        <span class="user-name">Usuario</span>
+                        <span class="user-role">Rol</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-change-account">Cambiar cuenta</a>
+            </div>
+        </aside>
+
+        <!-- --- CONTENIDO PRINCIPAL --- -->
+        <main class="main-content">
+            <!-- Encabezado con Botón Agregar -->
+            <header class="page-header">
+                <div>
+                    <h1>Inventario</h1>
+                    <p class="subtitle-date" id="inventoryTotalHeader">0 artículos registrados</p>
+                </div>
+                <button class="btn-primary-action" id="btnOpenAddModal">+ Agregar Insumo</button>
+            </header>
+
+            <!-- Alerta de Stock Bajo o Agotado con Píldoras -->
+            <div class="alert-banner inventory-alert" id="inventoryAlertBanner">
+                <div class="alert-title-group">
+                    <span>⚠️</span>
+                    <strong>Artículos con Stock Bajo o Agotado</strong>
+                </div>
+                <div class="alert-pills-wrapper" id="alertPillsContainer">
+                    <!-- Píldoras amarillas y rojas inyectadas dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Tabla de Inventario con Buscador -->
+            <section class="table-container">
+                <div class="search-bar-wrapper">
+                    <div class="search-input-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" id="inventorySearchInput" placeholder="Buscar por SKU, descripción, categoría...">
+                    </div>
+                    <span class="results-count" id="inventoryResultsCount">0 artículos</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>DESCRIPCIÓN</th>
+                                <th>CATEGORÍA</th>
+                                <th>EXISTENCIA</th>
+                                <th>PRECIO UNITARIO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Filas inyectadas por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL 1: AGREGAR NUEVO INSUMO -->
+    <div class="modal-overlay" id="modalAddSupply">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Agregar Nuevo Insumo</h3>
+                <button class="modal-close-btn" id="btnCloseAddSupplyModal">&times;</button>
+            </div>
+
+            <form id="formAddSupply">
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>SKU *</label>
+                        <input type="text" id="addSku" placeholder="PAST-001" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Categoría</label>
+                        <input type="text" id="addCategory" placeholder="Consumibles, Pantallas...">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Existencia</label>
+                        <input type="number" id="addStock" placeholder="0" min="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Precio Unitario (MXN)</label>
+                        <input type="number" id="addPrice" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Descripción *</label>
+                    <input type="text" id="addDescription" placeholder="Nombre completo del artículo..." required>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button type="submit" class="btn-primary-action">Guardar Insumo</button>
+                    <button type="button" class="btn-cancel" id="btnCancelAddSupplyModal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: EDITAR INSUMO -->
+    <div class="modal-overlay" id="modalEditSupply">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Editar: PAST-001</h3>
+                <button class="modal-close-btn" id="btnCloseEditSupplyModal">&times;</button>
+            </div>
+
+            <form id="formEditSupply">
+                <input type="hidden" id="editSupplyIndex">
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Categoría</label>
+                        <input type="text" id="editCategory" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Existencia</label>
+                        <input type="number" id="editStock" min="0" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Precio Unitario (MXN)</label>
+                    <input type="number" id="editPrice" step="0.01" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Descripción</label>
+                    <input type="text" id="editDescription" required>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button type="submit" class="btn-primary-action">Guardar Cambios</button>
+                    <button type="button" class="btn-cancel" id="btnCancelEditSupplyModal">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compucelink - Detalle del Dispositivo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Compucelink</span>
+                    <span class="brand-sub">REPAIR CENTER</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="clientes.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v14M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+                    Cola de Tickets
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    Inventario
+                </a>
+            </nav>
+
+            <div class="user-card">
+                <div class="user-info-wrapper">
+                    <div class="user-avatar">US</div>
+                    <div class="user-details">
+                        <span class="user-name">Usuario</span>
+                        <span class="user-role">Rol</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-change-account">Cambiar cuenta</a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- Botón Volver -->
+            <div style="margin-bottom: 20px;">
+                <a href="cliente-detalle.html" class="btn-back">← Volver</a>
+            </div>
+
+            <!-- ENCABEZADO SUPERIOR CON METRICAS -->
+            <div class="client-detail-header-grid">
+                
+                <!-- Tarjeta con Especificaciones del Equipo -->
+                <div class="detail-card main-info-card">
+                    <div class="equipment-info-left" style="margin-bottom: 20px;">
+                        <div class="equipment-icon-box" id="deviceDetailIcon" style="width: 52px; height: 52px; font-size: 1.6rem;">💻</div>
+                        <div>
+                            <div class="equipment-title-tags">
+                                <h2 id="deviceDetailTitle" style="font-size: 1.3rem;">Equipo sin especificar</h2>
+                                <span class="preview-device-tag" id="deviceDetailTag">Laptop</span>
+                            </div>
+                            <p id="deviceDetailOwner" style="color: #00A99D; font-weight: 600; font-size: 0.9rem; margin-top: 4px;">C</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-details-grid">
+                        <div class="contact-item">
+                            <span class="contact-label">NÚMERO DE SERIE</span>
+                            <span class="contact-value" id="deviceDetailSerial">--</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">COLOR</span>
+                            <span class="contact-value" id="deviceDetailColor">--</span>
+                        </div>
+                        <div class="contact-item" style="grid-column: span 2;">
+                            <span class="contact-label">ESTADO FÍSICO / NOTAS</span>
+                            <span class="contact-value" id="deviceDetailCondition" style="font-style: italic; color: #64748B;">Sin notas registradas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Tickets del Equipo -->
+                <div class="detail-card stats-summary-card">
+                    <div class="summary-metric">
+                        <h1>0</h1>
+                        <p>Tickets Históricos</p>
+                    </div>
+                    <div class="summary-metric">
+                        <h1 style="color: #00A99D;">0</h1>
+                        <p>Activos Ahora</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HISTORIAL DE REPARACIONES -->
+            <div class="detail-card full-width-card">
+                <div style="margin-bottom: 20px;">
+                    <h3>Historial de Reparaciones</h3>
+                    <p class="subtitle-date" style="font-size: 0.85rem;">Todos los tickets creados para este equipo</p>
+                </div>
+
+                <div class="empty-table-msg" style="padding: 60px 20px;">
+                    No hay tickets registrados para este equipo aún.
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

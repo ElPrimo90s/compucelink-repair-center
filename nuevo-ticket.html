@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compucelink - Nuevo Ticket de Servicio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Compucelink</span>
+                    <span class="brand-sub">REPAIR CENTER</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes
+                </a>
+                <a href="tickets.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v14M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+                    Cola de Tickets
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    Inventario
+                </a>
+            </nav>
+
+            <div class="user-card">
+                <div class="user-info-wrapper">
+                    <div class="user-avatar">US</div>
+                    <div class="user-details">
+                        <span class="user-name">Usuario</span>
+                        <span class="user-role">Rol</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-change-account">Cambiar cuenta</a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <div style="margin-bottom: 16px;">
+                <a href="tickets.html" class="btn-back">← Volver</a>
+            </div>
+
+            <header class="page-header" style="margin-bottom: 24px;">
+                <div>
+                    <h1>Nuevo Ticket de Servicio</h1>
+                    <p class="subtitle-date">Complete el formulario para abrir un nuevo ticket</p>
+                </div>
+            </header>
+
+            <form id="formNewTicket" style="max-width: 760px;">
+                
+                <!-- SECCIÓN 1: CLIENTE Y EQUIPO -->
+                <div class="form-card">
+                    <div class="card-section-title">
+                        <span class="badge-number">1</span>
+                        <h3>Cliente y Equipo</h3>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Buscar Cliente</label>
+                        <input type="text" id="ticketClientName" placeholder="Nombre o teléfono del cliente..." required>
+                    </div>
+
+                    <!-- Dispositivos ocultos por defecto hasta seleccionar un cliente -->
+                    <div id="deviceSelectionContainer" style="display: none; margin-top: 16px;">
+                        <label class="input-label-styled">Seleccionar Equipo</label>
+                        <div class="device-selector-row" id="deviceListContainer">
+                            <!-- Los equipos se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: DESCRIPCIÓN DEL PROBLEMA -->
+                <div class="form-card">
+                    <div class="card-section-title">
+                        <span class="badge-number">2</span>
+                        <h3>Descripción del Problema</h3>
+                    </div>
+
+                    <div class="input-group">
+                        <textarea id="ticketProblem" rows="4" placeholder="Describa el problema reportado por el cliente, síntomas observados, circunstancias del daño..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: ASIGNACIÓN Y PRIORIDAD -->
+                <div class="form-card">
+                    <div class="card-section-title">
+                        <span class="badge-number">3</span>
+                        <h3>Asignación y Prioridad</h3>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Prioridad *</label>
+                            <div class="priority-btn-group">
+                                <button type="button" class="btn-priority-opt" data-priority="Baja">Baja</button>
+                                <button type="button" class="btn-priority-opt active-media" data-priority="Media">Media</button>
+                                <button type="button" class="btn-priority-opt" data-priority="Alta">Alta</button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Asignar Técnico *</label>
+                            <select id="ticketTech" required>
+                                <option value="" disabled selected>— Seleccionar técnico —</option>
+                                <option value="Luis Vega — Hardware & Componentes">Luis Vega · Hardware & Componentes</option>
+                                <option value="Paola Reyes — Software & Móviles">Paola Reyes · Software & Móviles</option>
+                                <option value="Diego Torres — Diagnóstico General">Diego Torres · Diagnóstico General</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-top: 12px; max-width: 320px;">
+                        <label>Costo Mano de Obra (MXN)</label>
+                        <input type="number" id="ticketLaborCost" placeholder="0.00" step="0.01">
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 24px;">
+                    <button type="submit" class="btn-primary-action" style="padding: 14px 28px;">Crear Ticket de Servicio</button>
+                    <a href="tickets.html" class="btn-cancel" style="text-decoration: none; text-align: center;">Cancelar</a>
+                </div>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

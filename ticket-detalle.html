@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compucelink - Detalle del Ticket</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Compucelink</span>
+                    <span class="brand-sub">REPAIR CENTER</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="clientes.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes
+                </a>
+                <a href="tickets.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v14M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+                    Cola de Tickets
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    Inventario
+                </a>
+            </nav>
+
+            <div class="user-card">
+                <div class="user-info-wrapper">
+                    <div class="user-avatar">US</div>
+                    <div class="user-details">
+                        <span class="user-name">Usuario</span>
+                        <span class="user-role">Rol</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-change-account">Cambiar cuenta</a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <div style="margin-bottom: 20px;">
+                <a href="tickets.html" class="btn-back">← Volver</a>
+            </div>
+
+            <!-- CARD SUPERIOR: DATOS DEL TICKET -->
+            <div class="detail-card" style="margin-bottom: 24px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <span class="badge-folio-dark" id="ticketFolioBadge">FOLIO-1103</span>
+                        <div>
+                            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 6px;">
+                                <span class="badge-status status-ingresado" id="ticketStatusBadge">● Ingresado</span>
+                                <span class="badge-priority priority-alta" id="ticketPriorityBadge">Alta</span>
+                                <span class="ticket-created-date" id="ticketCreatedDate">Creado: 30 jul 2026, 03:11 p.m.</span>
+                            </div>
+                            <h3 style="font-size: 1.1rem; color: #0F172A; margin-bottom: 4px;">
+                                <span id="ticketClientNameView" style="color: #00A99D;">María González</span> · 
+                                <span id="ticketDeviceNameView">HP Pavilion 15-eh2010la</span> 
+                                <span id="ticketDeviceSerialView" style="color: #94A3B8; font-size: 0.85rem; font-weight: 400;">HP15-2024-001</span>
+                            </h3>
+                            <p style="font-size: 0.85rem; color: #64748B;" id="ticketTechView">👤 Luis Vega — Hardware & Componentes</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-size: 0.75rem; color: #64748B; display: block; margin-bottom: 4px;">Cambiar Estado</label>
+                        <select id="selectChangeStatus" class="select-priority-box" style="padding: 6px 12px;">
+                            <option value="Ingresado" selected>Ingresado</option>
+                            <option value="En Diagnóstico">En Diagnóstico</option>
+                            <option value="En Reparación">En Reparación</option>
+                            <option value="Listo">Listo</option>
+                            <option value="Entregado">Entregado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="border-top: 1px solid #F1F5F9; padding-top: 14px;">
+                    <span class="contact-label">PROBLEMA REPORTADO</span>
+                    <p id="ticketProblemView" style="font-size: 0.95rem; color: #1E293B; margin-top: 4px;">Daño</p>
+                </div>
+            </div>
+
+            <!-- LAYOUT EN 2 COLUMNAS (INTERVENCIONES + COSTOS) -->
+            <div class="register-grid">
+                
+                <!-- COLUMNA IZQUIERDA: INTERVENCIONES E INSUMOS -->
+                <div>
+                    <div class="tabs-header-bar">
+    <button class="tab-btn-card active" id="tabInterventions">Intervenciones (0)</button>
+    <button class="tab-btn-card" id="tabSupplies">Insumos (0)</button>
+</div>
+
+                    <div class="detail-card">
+                        <div class="type-pill-selector">
+                            <button class="type-pill">Diagnóstico</button>
+                            <button class="type-pill">Reparación</button>
+                            <button class="type-pill">Prueba</button>
+                            <button class="type-pill active">Nota</button>
+                        </div>
+
+                        <textarea rows="3" placeholder="Registre la intervención técnica: diagnóstico, trabajo realizado, observaciones..." style="margin-bottom: 14px;"></textarea>
+
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button class="btn-primary-action" style="padding: 10px 20px; font-size: 0.85rem;">Registrar Intervención</button>
+                        </div>
+
+                        <div class="empty-table-msg" style="padding: 40px 0 20px 0;">
+                            Sin intervenciones registradas aún.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: RESUMEN DE COSTOS Y FECHAS -->
+                <div>
+                    <div class="detail-card" style="margin-bottom: 16px;">
+                        <h4 style="font-size: 1rem; color: #0F172A; margin-bottom: 16px;">Resumen de Costos</h4>
+                        <div class="cost-row">
+                            <span>Mano de Obra</span>
+                            <strong id="costLabor">$100.00</strong>
+                        </div>
+                        <div class="cost-row">
+                            <span>Insumos y Refacciones</span>
+                            <strong>$0.00</strong>
+                        </div>
+                        <div class="cost-row total-cost-row">
+                            <span>Total a Pagar</span>
+                            <strong id="costTotal" style="color: #00A99D; font-size: 1.2rem;">$100.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h4 style="font-size: 1rem; color: #0F172A; margin-bottom: 16px;">Fechas Clave</h4>
+                        <div style="margin-bottom: 12px;">
+                            <span class="contact-label">APERTURA</span>
+                            <span class="contact-value" id="dateOpened">30 jul 2026, 03:11 p.m.</span>
+                        </div>
+                        <div>
+                            <span class="contact-label">ÚLTIMA ACT.</span>
+                            <span class="contact-value" id="dateUpdated">30 jul 2026, 03:11 p.m.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compucelink - Registrar Perfil de Cliente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- BARRA LATERAL (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">Compucelink</span>
+                    <span class="brand-sub">REPAIR CENTER</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Dashboard
+                </a>
+                <a href="clientes.html" class="nav-item active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes
+                </a>
+                <a href="tickets.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5v14M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+                    Cola de Tickets
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+                    Inventario
+                </a>
+            </nav>
+
+            <div class="user-card">
+                <div class="user-info-wrapper">
+                    <div class="user-avatar">US</div>
+                    <div class="user-details">
+                        <span class="user-name">Usuario</span>
+                        <span class="user-role">Rol</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-change-account">Cambiar cuenta</a>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- Breadcrumb y Volver -->
+            <div class="top-nav-bar">
+                <span class="breadcrumb">Clientes / <strong>Nuevo Registro</strong></span>
+                <a href="clientes.html" class="btn-back">← Volver</a>
+            </div>
+
+            <header class="page-header" style="margin-bottom: 12px;">
+                <div>
+                    <h1>Registrar Perfil de Cliente</h1>
+                    <p class="subtitle-date">Complete los datos del cliente y el equipo a ingresar al sistema</p>
+                </div>
+            </header>
+
+            <!-- Barra de Progreso Superior con Porcentaje -->
+<div class="progress-header-wrapper">
+    <span class="progress-text-count" id="progressText">0% completado</span>
+</div>
+<div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressFill"></div>
+</div>
+            <!-- LAYOUT EN 2 COLUMNAS (Formulario + Preview) -->
+            <div class="register-grid">
+                
+                <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+                <div class="form-column">
+                    <!-- SECCIÓN 01: INFORMACIÓN DEL CLIENTE -->
+                    <div class="form-card">
+                        <div class="card-section-title">
+                            <span class="badge-number">01</span>
+                            <div>
+                                <h3>Client Information</h3>
+                                <p>Datos personales y de contacto del cliente</p>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>FULL NAME *</label>
+                            <input type="text" id="inputFullName" placeholder="Nombre completo del cliente">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>PHONE NUMBER *</label>
+                                <input type="text" id="inputPhone" placeholder="Teléfono de contacto">
+                            </div>
+                            <div class="input-group">
+                                <label>EMAIL ADDRESS</label>
+                                <input type="email" id="inputEmail" placeholder="correo@ejemplo.com">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>ADDRESS</label>
+                            <input type="text" id="inputAddress" placeholder="Calle, Número, Colonia, Ciudad">
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 02: DETALLES DEL DISPOSITIVO -->
+                    <div class="form-card">
+                        <div class="card-section-title">
+                            <span class="badge-number">02</span>
+                            <div>
+                                <h3>Device Details</h3>
+                                <p>Especificaciones del equipo que ingresa a servicio</p>
+                            </div>
+                        </div>
+
+                        <label class="input-label-styled">DEVICE TYPE</label>
+                        <div class="device-selector-grid">
+                            <button class="device-btn active" data-type="Laptop" data-icon="💻">
+                                <span class="device-icon">💻</span>
+                                <span>Laptop</span>
+                            </button>
+                            <button class="device-btn" data-type="Smartphone" data-icon="📱">
+                                <span class="device-icon">📱</span>
+                                <span>Smartphone</span>
+                            </button>
+                            <button class="device-btn" data-type="Tablet" data-icon="📲">
+                                <span class="device-icon">📲</span>
+                                <span>Tablet</span>
+                            </button>
+                            <button class="device-btn" data-type="Desktop" data-icon="🖥️">
+                                <span class="device-icon">🖥️</span>
+                                <span>Desktop</span>
+                            </button>
+                            <button class="device-btn" data-type="Otro" data-icon="🔧">
+                                <span class="device-icon">🔧</span>
+                                <span>Otro</span>
+                            </button>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>BRAND</label>
+                                <input type="text" id="inputBrand" placeholder="HP, Apple, Samsung, Lenovo...">
+                            </div>
+                            <div class="input-group">
+                                <label>MODEL</label>
+                                <input type="text" id="inputModel" placeholder="Pavilion 15, iPhone 14, S23...">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>SERIAL NUMBER</label>
+                                <input type="text" id="inputSerial" placeholder="SN-XXXXXXXX">
+                            </div>
+                            <div class="input-group">
+                                <label>COLOR</label>
+                                <input type="text" id="inputColor" placeholder="Plata, Negro, Space Gray...">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>PHYSICAL CONDITION</label>
+                            <textarea id="inputCondition" rows="3" placeholder="Describa el estado físico del equipo: golpes, ralladuras, daños visibles, piezas faltantes..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Guardar -->
+                    <button type="button" class="btn-primary-action btn-full-width" id="btnSaveProfile">
+                        💾 Save Profile
+                    </button>
+                    <p class="form-footnote">Campos obligatorios: Nombre y Teléfono. El equipo es opcional y puede agregarse después.</p>
+                </div>
+
+                <!-- COLUMNA DERECHA: VISTA PREVIA EN TIEMPO REAL -->
+                <div class="preview-column">
+                    <div class="preview-header">
+                        <span class="live-dot"></span> VISTA PREVIA EN TIEMPO REAL
+                    </div>
+
+                    <!-- Card del Cliente -->
+                    <div class="preview-card client-preview-card">
+                        <div class="preview-user-header">
+                            <div class="preview-avatar" id="previewAvatar">--</div>
+                            <div>
+                                <h4 class="preview-name" id="previewName">Nombre del Cliente</h4>
+                                <p class="preview-email" id="previewEmail">email@ejemplo.com</p>
+                                <span class="preview-badge">NUEVO CLIENTE</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-meta-grid">
+                            <div class="preview-meta-box">
+                                <span class="meta-label">TELÉFONO</span>
+                                <span class="meta-value" id="previewPhone">--</span>
+                            </div>
+                            <div class="preview-meta-box">
+                                <span class="meta-label">REGISTRADO</span>
+                                <span class="meta-value" id="previewDate">Cargando...</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-address-bar">
+                            📍 <span id="previewAddress">Sin dirección registrada</span>
+                        </div>
+                    </div>
+
+                    <!-- Card del Dispositivo -->
+                    <div class="preview-card device-preview-card">
+                        <div class="preview-device-header">
+                            <span class="preview-device-icon" id="previewDeviceIcon">💻</span>
+                            <div>
+                                <h4 class="preview-device-title" id="previewDeviceTitle">Equipo sin especificar</h4>
+                                <span class="preview-device-tag" id="previewDeviceTypeTag">Laptop</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-meta-grid" style="margin-top: 16px;">
+                            <div class="preview-meta-box">
+                                <span class="meta-label">NO. DE SERIE</span>
+                                <span class="meta-value" id="previewSerial">SN-XXXXXXXX</span>
+                            </div>
+                            <div class="preview-meta-box">
+                                <span class="meta-label">TIPO</span>
+                                <span class="meta-value" id="previewDeviceType">Laptop</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-condition-box">
+                            <span class="meta-label">ESTADO FÍSICO</span>
+                            <p class="condition-text" id="previewCondition">Sin notas de condición</p>
+                        </div>
+
+                        <div class="preview-status-footer">
+                            <div class="key-fields-status">
+                                <span class="status-dots">🟢 🟢 ⚪ ⚪</span>
+                                <span id="keyFieldsText">2 / 4 campos clave</span>
+                            </div>
+                            <span class="ready-badge" id="readyBadge">✓ Listo para guardar</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
